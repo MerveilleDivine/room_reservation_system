@@ -182,11 +182,11 @@ GitHub Actions also runs the browser scenarios against the published Docker cont
 
 I wanted the structure to be easy to follow, with the booking rules in one place. Start with the [feedback walkthrough](docs/feedback-remediation.md) and [architecture notes](docs/architecture.md) for the decisions and their trade-offs.
 
-## Demo scope and hosting
+## Demo architecture and deployment
 
-The assignment uses **EF Core InMemory**. Rooms and people are preloaded; creating or administering rooms and people is outside this version’s scope. Bookings and request receipts live in one server process and reset when that process restarts. Running one instance keeps every browser connected to the same booking store.
+I use **EF Core InMemory**, preloaded rooms and selectable sample profiles to make the reservation workflow immediately accessible. This follows the assignment’s storage model and lets visitors explore member and administrator views without creating an account.
 
-Profiles are selectable demo identities, with member and administrator views. They demonstrate ownership rules without account authentication. Use sample information in the public demo; real office use would need authenticated users, trusted roles and durable storage.
+The single-instance deployment keeps bookings and request receipts in one shared process for the duration of a session; restarting the service resets the sample data. For an organizational deployment, I would retain the booking domain and introduce authenticated identities, trusted role assignments and durable storage. The public demo is designed for fictional information.
 
 The current app is hosted on Render. The old Vercel address forwards to it. Deployment configuration is in [render.yaml](render.yaml), with the setup explained in [hosting.md](docs/hosting.md).
 
