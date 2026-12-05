@@ -10,7 +10,7 @@ I paid particular attention to the awkward cases: a meeting running over, two pe
 
 Built with **ASP.NET Core, Entity Framework Core InMemory, React and TypeScript**. The hosted demo uses sample profiles and in-memory data, which resets when its single server process restarts.
 
-The live demo now includes the booking and reliability refactor. The [verification record](docs/verification.md) covers the tested application, and the [repair walkthrough](docs/feedback-remediation.md) explains the changes.
+I revisited the booking implementation after feedback, separating responsibilities and strengthening the rules around concurrent requests and lost confirmations. The [verification record](docs/verification.md) documents the checks, and my [engineering walkthrough](docs/feedback-remediation.md) explains the decisions.
 
 ## Try it out
 
